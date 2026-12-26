@@ -84,6 +84,18 @@ export interface VisionCard {
   isCustom?: boolean;
 }
 
+export type TicketPalette = 'blush' | 'lavender' | 'cream' | 'peach';
+
+export interface LoveTicket {
+  id: string;
+  serial: string;
+  tag: string;
+  title: string;
+  promise: string;
+  palette: TicketPalette;
+  isCustom?: boolean;
+}
+
 export const birthdayConfig = {
   siteTitle: 'A Little World Made For You ♡',
 
@@ -453,6 +465,48 @@ export const birthdayConfig = {
         pinStyle: 'pearl',
       },
     ] as VisionCard[],
+  },
+
+  /** GOLDEN ROSE-FOIL SCRATCH-OFF LOVE TICKETS */
+  loveTickets: {
+    eyebrow: 'Keepsake Booth • Scratch-Off Love Passes',
+    title: 'Little Love Passes For You',
+    subtitle:
+      'Rub the rose-gold foil gently with your finger or cursor to reveal four real-life treats waiting whenever you want to claim them ♡',
+    items: [
+      {
+        id: 'tkt-1',
+        serial: 'NO. 0105',
+        tag: 'Anytime Pass',
+        title: 'Your Pick Dessert & Coffee Date',
+        promise: 'My treat, zero rushing, and as many sweet pastries as you want.',
+        palette: 'blush',
+      },
+      {
+        id: 'tkt-2',
+        serial: 'NO. 0106',
+        tag: 'Cosy Pass',
+        title: 'Unlimited Forehead Kisses & Cuddles',
+        promise: 'Redeemable whenever you feel tired, overthinking, or just want extra warmth.',
+        palette: 'lavender',
+      },
+      {
+        id: 'tkt-3',
+        serial: 'NO. 0107',
+        tag: 'Royal Pass',
+        title: 'You Decide Everything Day',
+        promise: 'What we eat, where we go, what song plays in the background — full veto power!',
+        palette: 'cream',
+      },
+      {
+        id: 'tkt-4',
+        serial: 'NO. 0108',
+        tag: 'Forever Pass',
+        title: 'One Surprise Tulip Bouquet Delivery',
+        promise: 'Fresh flowers handed straight to you with the biggest squeeze from Manish.',
+        palette: 'peach',
+      },
+    ] as LoveTicket[],
   },
 
   /**

@@ -26,6 +26,7 @@ import { Experience6OpenWhen } from './components/Experience6OpenWhen';
 import { Experience7VoiceMessage } from './components/Experience7VoiceMessage';
 import { Experience8BucketList } from './components/Experience8BucketList';
 import { ExperienceVisionBoard2027 } from './components/ExperienceVisionBoard2027';
+import { ExperienceLoveTickets } from './components/ExperienceLoveTickets';
 import { Experience9SecretRoom } from './components/Experience9SecretRoom';
 import { Stage6Letter } from './components/Stage6Letter';
 import { Stage7Surprise } from './components/Stage7Surprise';
@@ -38,6 +39,7 @@ const PAGE_SECTIONS: PageSectionMeta[] = [
   { id: 'voice-stage', label: 'Voice Note' },
   { id: 'bucket-list-stage', label: 'Bucket List' },
   { id: 'vision-board-stage', label: '2027 Vision' },
+  { id: 'love-tickets-stage', label: 'Love Passes' },
   { id: 'secret-room-stage', label: 'Secret Page' },
   { id: 'letter-stage', label: 'Letter' },
   { id: 'surprise-stage', label: 'Cake & Wish' },
@@ -278,7 +280,13 @@ export const App: React.FC = () => {
                   <ExperienceVisionBoard2027 />
                 </ScrapbookPage>
 
-                <RippedPaperDivider fillTop="rgba(243, 238, 250, 0.55)" fillBottom="rgba(232, 221, 244, 0.35)" />
+                <RippedPaperDivider fillTop="rgba(243, 238, 250, 0.55)" fillBottom="rgba(252, 232, 239, 0.35)" />
+
+                <ScrapbookPage reducedMotion={reducedMotion}>
+                  <ExperienceLoveTickets />
+                </ScrapbookPage>
+
+                <RippedPaperDivider fillTop="rgba(252, 232, 239, 0.35)" fillBottom="rgba(232, 221, 244, 0.35)" />
 
                 <ScrapbookPage reducedMotion={reducedMotion}>
                   <Experience9SecretRoom />

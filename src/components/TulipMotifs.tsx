@@ -17,6 +17,7 @@ export type TulipPageTheme =
   | 'voice'
   | 'bucket'
   | 'vision'
+  | 'tickets'
   | 'secret'
   | 'letter'
   | 'finale';
@@ -70,6 +71,12 @@ const TULIP_THEMES: Record<
     primary: { outer: '#F4D39C', inner: '#DDB26A', highlight: '#FFF9EC', stem: '#729470', leaf: '#9BB998' },
     secondary: { outer: '#E5EFE1', inner: '#C4D7BE', highlight: '#FFFFFF', stem: '#729470', leaf: '#B2CAAF' },
     layout: 'trio',
+  },
+  // Dusty Rose-Quartz & Sugar-Pearl tulips for Scratch-Off Date Passes
+  tickets: {
+    primary: { outer: '#E99EB4', inner: '#CA6D89', highlight: '#FDF0F4', stem: '#749573', leaf: '#9DBB9A' },
+    secondary: { outer: '#F5DFC2', inner: '#DFBE93', highlight: '#FFFBF3', stem: '#749573', leaf: '#B6CDAF' },
+    layout: 'leaning',
   },
   // Deep Plum & Berry-Violet twilight tulips for Secret Room
   secret: {
