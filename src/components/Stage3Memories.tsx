@@ -92,8 +92,9 @@ export const Stage3Memories: React.FC = () => {
                   alt={photo.caption}
                   placeholderLabel={photo.slotLabel}
                   placeholderHint={`/assets/photos/${photo.suggestedFile}`}
-                  aspectClass="aspect-[4/3.4]"
-                  objectFit="contain-backdrop"
+                  aspectClass="aspect-[4/3.6]"
+                  objectFit="cover"
+                  objectPosition={photo.objectPosition || '50% 35%'}
                 />
               </div>
 
