@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+  --font-body: "Lora", Georgia, serif;
+  --font-ui: "Quicksand", system-ui, sans-serif;
+
+  /* Exact brand colour tokens */
+  --color-blush: #f8d7e3;
+  --color-baby-pink: #fce8ef;
+  --color-cream: #fff9f5;
+  --color-rose: #e9a9bc;
+  --color-cherry: #b94763;
+  --color-lavender: #e8ddf4;
+  --color-warm-brown: #795c59;
+  --color-ink-deep: #4c3634;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fff9f5;
+    color: #4c3634;
+    font-family: var(--font-body);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 10% 14%, rgba(248, 215, 227, 0.55) 0%, transparent 42%),
+      radial-gradient(circle at 90% 10%, rgba(232, 221, 244, 0.6) 0%, transparent 42%),
+      radial-gradient(circle at 50% 48%, rgba(255, 249, 245, 0.7) 0%, transparent 60%),
+      radial-gradient(circle at 80% 82%, rgba(252, 232, 239, 0.55) 0%, transparent 44%);
+  }
+
+  ::selection {
+    background-color: #f8d7e3;
+    color: #b94763;
+  }
+}
+
+/* Fine cotton stationery paper texture */
+.paper-texture {
+  background-color: #fff9f5;
+  background-image:
+    radial-gradient(rgba(121, 92, 89, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(185, 71, 99, 0.03) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Lined vintage diary paper */
+.diary-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(233, 169, 188, 0.34) 36px
+  );
+  background-position-y: 8px;
+}
+
+/* Planner notebook margin rule */
+.notebook-margin {
+  background-image: linear-gradient(
+    to right,
+    transparent 44px,
+    rgba(233, 169, 188, 0.4) 45px,
+    transparent 46px
+  );
+}
+
+/* Soft multi-layered editorial stationery shadows */
+.scrapbook-shadow {
+  box-shadow:
+    0 1px 2px rgba(121, 92, 89, 0.06),
+    0 10px 26px -8px rgba(121, 92, 89, 0.14),
+    0 22px 44px -16px rgba(185, 71, 99, 0.1);
+}
+
+.polaroid-shadow {
+  box-shadow:
+    0 2px 5px rgba(121, 92, 89, 0.08),
+    0 14px 28px -10px rgba(121, 92, 89, 0.18),
+    0 24px 42px -18px rgba(185, 71, 99, 0.12);
+}
+
+/* Double hairline archival card frame */
+.stationery-border {
+  box-shadow:
+    inset 0 0 0 1px rgba(233, 169, 188, 0.25),
+    inset 0 0 0 6px rgba(255, 249, 245, 0.7),
+    inset 0 0 0 7px rgba(233, 169, 188, 0.18);
+}
+
+/* 3D card flip helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Candle flame flicker */
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1.5deg);
+    opacity: 0.96;
+  }
+  33% {
+    transform: scale(1.06, 0.95) rotate(2deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.95, 1.07) rotate(-2deg);
+    opacity: 0.92;
+  }
+}
+
+.animate-candle-flame {
+  animation: candleFlicker 1.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Cassette reel spin */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-reel-spin {
+  animation: spinSlow 3.6s linear infinite;
+}
+
+/* Accessible focus outlines */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #b94763;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-candle-flame,
+  .animate-reel-spin {
+    animation: none;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
