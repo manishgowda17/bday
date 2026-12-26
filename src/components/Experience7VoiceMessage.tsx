@@ -14,7 +14,13 @@ function formatTime(seconds: number): string {
 
 const DEMO_DURATION = 18;
 
-export const Experience7VoiceMessage: React.FC = () => {
+interface Experience7VoiceMessageProps {
+  onPauseBackgroundMusic?: () => void;
+}
+
+export const Experience7VoiceMessage: React.FC<Experience7VoiceMessageProps> = ({
+  onPauseBackgroundMusic,
+}) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const demoTimerRef = useRef<number | null>(null);
   const demoCtxRef = useRef<AudioContext | null>(null);
@@ -116,8 +122,10 @@ export const Experience7VoiceMessage: React.FC = () => {
       audio.pause();
       setIsPlaying(false);
     } else {
+      onPauseBackgroundMusic?.();
       try {
         await audio.play();
+        setHasAudioError(false);
         setIsPlaying(true);
       } catch {
         setHasAudioError(true);
@@ -174,7 +182,7 @@ export const Experience7VoiceMessage: React.FC = () => {
         <audio
           ref={audioRef}
           src={birthdayConfig.voiceMessage.audioSrc}
-          preload="metadata"
+          preload="auto"
           onLoadedMetadata={(e) => {
             const d = e.currentTarget.duration;
             if (Number.isFinite(d) && d > 0) setDuration(d);

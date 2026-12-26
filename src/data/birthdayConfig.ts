@@ -364,9 +364,9 @@ export const birthdayConfig = {
       'Put your headphones on and press play when you are ready to listen.',
     tapeLabel: 'Side A • For theodore',
     /** Place your recording at `public/assets/audio/voice-message.mp3` */
-    audioSrc: '/assets/audio/voice-message.ogg',
+    audioSrc: '/assets/audio/voice-message.mp3',
     placeholderHint:
-      'Place your voice recording at public/assets/audio/voice-message.ogg (or update voiceMessage.audioSrc in src/data/birthdayConfig.ts).',
+      'Place your voice recording at public/assets/audio/voice-message.mp3 (or update voiceMessage.audioSrc in src/data/birthdayConfig.ts).',
   },
 
   /** EXPERIENCE 8: Our Future Bucket List */

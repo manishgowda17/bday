@@ -72,16 +72,12 @@ export const Stage3Memories: React.FC = () => {
               key={photo.id}
               type="button"
               onClick={() => setSelectedIndex(index)}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
               whileHover={{
                 y: -6,
                 scale: 1.02,
                 transition: { duration: 0.24, ease: 'easeOut' },
               }}
               whileTap={{ scale: 0.98 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: (index % 4) * 0.06 }}
               className="group polaroid-shadow relative flex h-full w-full flex-col rounded-[4px] border border-[#E9A9BC]/45 bg-gradient-to-b from-[#FFFDFB] to-[#FFF6F2] p-3.5 pb-5 text-left transition-all hover:border-[#E9A9BC] hover:shadow-2xl"
               aria-label={`Open memory ${photo.dateLabel}: ${photo.caption}`}
             >
@@ -96,9 +92,8 @@ export const Stage3Memories: React.FC = () => {
                   alt={photo.caption}
                   placeholderLabel={photo.slotLabel}
                   placeholderHint={`/assets/photos/${photo.suggestedFile}`}
-                  aspectClass="aspect-[4/3.8]"
-                  objectFit="cover"
-                  objectPosition={photo.objectPosition || '50% 35%'}
+                  aspectClass="aspect-[4/3.4]"
+                  objectFit="contain-backdrop"
                 />
               </div>
 

@@ -261,7 +261,9 @@ export const App: React.FC = () => {
                 <RippedPaperDivider fillTop="rgba(252, 232, 239, 0.45)" fillBottom="transparent" />
 
                 <ScrapbookPage reducedMotion={reducedMotion}>
-                  <Experience7VoiceMessage />
+                  <Experience7VoiceMessage
+                    onPauseBackgroundMusic={() => musicPlayerRef.current?.pause()}
+                  />
                 </ScrapbookPage>
 
                 <RippedPaperDivider fillTop="transparent" fillBottom="rgba(252, 232, 239, 0.45)" />

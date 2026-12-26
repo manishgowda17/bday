@@ -10,7 +10,7 @@ interface ScrapbookPhotoProps {
   placeholderHint?: string;
   className?: string;
   aspectClass?: string;
-  objectFit?: 'cover' | 'contain';
+  objectFit?: 'cover' | 'contain' | 'contain-backdrop';
   objectPosition?: string;
 }
 
@@ -166,12 +166,29 @@ export const ScrapbookPhoto: React.FC<ScrapbookPhotoProps> = ({
   objectPosition = '50% 35%',
 }) => {
   if (src) {
+    if (objectFit === 'contain-backdrop') {
+      return (
+        <div className={`relative overflow-hidden bg-[#FCE8EF]/45 ${aspectClass} ${className}`}>
+          <img
+            src={src}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md"
+          />
+          <img
+            src={src}
+            alt={alt}
+            className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
+      );
+    }
+
     return (
       <div className={`relative overflow-hidden bg-[#FCE8EF]/40 ${aspectClass} ${className}`}>
         <img
           src={src}
           alt={alt}
-          loading="lazy"
           style={{ objectPosition }}
           className={`h-full w-full transition-transform duration-500 ${
             objectFit === 'contain'
